@@ -14,6 +14,6 @@
 
 **getTracking**
 
-** suggestSettlement**
+**suggestSettlement**
 
 Доступ к этим методам осуществляется через соответствующие им классы из единой точки доступа _ShiptorRussiaApiClient\Client\Shiptor_
