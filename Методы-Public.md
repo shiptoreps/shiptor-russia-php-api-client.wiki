@@ -2,17 +2,17 @@
 
 Список поддерживаемых методов следующий:
 
-** calculateShipping **
+**calculateShipping**
 
-** getCountries**
+**getCountries**
 
-** getDaysOff**
+**getDaysOff**
 
-** getDeliveryPoints**
+**getDeliveryPoints**
 
-** getSettlements**
+**getSettlements**
 
-** getTracking**
+**getTracking**
 
 ** suggestSettlement**
 
