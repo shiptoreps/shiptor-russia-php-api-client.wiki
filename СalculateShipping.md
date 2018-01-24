@@ -99,7 +99,8 @@
                                 <?php
                                 foreach($method->getServices() as $service):?>
                                 <li>
-                                    <?php echo $service->getCode()?>: <?php echo $service->getReadable()?>
+                                    <?php echo $service->getCode()?>: 
+                                    <?php echo $service->getReadable()?>
                                 </li>
                                 <?php
                                 endforeach;
