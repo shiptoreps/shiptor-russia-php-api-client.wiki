@@ -2,13 +2,13 @@
 
 Чтобы использовать этот метод, нужно воспользоваться следующим кодом
 
-   use ShiptorRussiaApiClient\Client\Shiptor;
+    use ShiptorRussiaApiClient\Client\Shiptor;
 
-   require_once $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
+    require_once $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
 
-   $shiptor = new Shiptor();
+    $shiptor = new Shiptor();
 
-   $shiptor->PublicEndpoint()->calculateShipping();
+    $shiptor->PublicEndpoint()->calculateShipping();
 
 ## Список обязательных методов
 
@@ -52,6 +52,65 @@
  - **forKz()** (идентичен вызову метода **setCountryCode("KZ")**)
 
 ### setCourier("<код курьерской службы>")
-Необязательный, позволяет ограничить возвращаемый список методов доставки конкретной курьерской службой. Среди доступных вариантов **shiptor**, **b2c**, **boxberry**, **dpd**, **iml**, **russian-post**, **pickpoint**, **cdek**, **shiptor-one-day**, **spsr**, **shiptor-oversize**. У этого метода есть следующие вспомогательные методы
- - 
 
+Необязательный, позволяет ограничить возвращаемый список методов доставки конкретной курьерской службой. Среди доступных вариантов **shiptor**, **b2c**, **boxberry**, **dpd**, **iml**, **russian-post**, **pickpoint**, **cdek**, **shiptor-one-day**, **spsr**, **shiptor-oversize**. Не множественный, т.е. задать можно только одну службу, последующие вызовы будут перезаписывать старое значение новым. У этого метода есть следующие вспомогательные методы-обертки:
+ - **forShiptorCourier()** (идентичен вызову метода **setCourier("shiptor")**)
+ - **forShiptorToday()** (идентичен вызову метода **setCourier("shiptor-one-day")**)
+ - **forShiptorOversize()** (идентичен вызову метода **setCourier("shiptor-oversize")**)
+ - **forBoxberry()** (идентичен вызову метода **setCourier("boxberry")**)
+ - **forDpd()** (идентичен вызову метода **setCourier("dpd")**)
+ - **forIml()** (идентичен вызову метода **setCourier("iml")**)
+ - **forRussianPost()** (идентичен вызову метода **setCourier("russian-post")**)
+ - **forPickpoint()** (идентичен вызову метода **setCourier("pickpoint")**)
+ - **forCDEK()** (идентичен вызову метода **setCourier("cdek")**)
+ - **forSPSR()** (идентичен вызову метода **setCourier("spsr")**)
+
+## Пример запроса на расчет доставки
+
+    use ShiptorRussiaApiClient\Client\Shiptor,
+        ShiptorRussiaApiClient\Client\Core\Response\ErrorResponse;
+
+    require_once $_SERVER['DOCUMENT_ROOT'].'/vendor/autoload.php';
+
+    $shiptor = new Shiptor();
+
+    $response = $shiptor->PublicEndpoint()->calculateShipping()->setLength(10)->setWidth(10)->setHeight(10)
+            ->setWeight(1)->setKladrId("77000000000")->setCod(1000)->setDeclaredCost(1000)->send();
+
+    if($response instanceof ErrorResponse):?>
+        <p><?php echo $response->getMessage()?></p>
+    <?php else:?>
+        <ul>
+            <?php
+            $result = $response->getResult();
+            foreach($result->getMethodsList() as $method):?>
+                <li>
+                    <ol>
+                        <li><?php echo $method->getName()?></li>
+                        <li><?php echo $method->getCategory()?></li>
+                        <li><?php echo $method->getCourier()?></li>
+                        <li><?php echo $method->getGroup()?></li>
+                        <li><?php echo $method->getDescription()?></li>
+                        <li><?php echo $method->getComment()?></li>
+                        <li><?php echo $method->getTotalReadable()?></li>
+                        <li>
+                            <ul>
+                                <?php
+                                foreach($method->getServices() as $service):?>
+                                <li>
+                                    <?php echo $service->getCode()?>: <?php echo $service->getReadable()?>
+                                </li>
+                                <?php
+                                endforeach;
+                                ?>
+                            </ul>
+                        </li>
+                    </ol>
+                </li>
+            <?php
+            endforeach;
+            ?>
+        </ul>
+    <?php
+    endif;
+    ?>
