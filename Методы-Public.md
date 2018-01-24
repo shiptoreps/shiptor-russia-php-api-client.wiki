@@ -6,7 +6,7 @@
 
  - [getCountries](https://github.com/esteit/shiptor-russia-php-api-client/wiki/GetCountries)
 
-**getDaysOff**
+ - [getDaysOff](https://github.com/esteit/shiptor-russia-php-api-client/wiki/GetDaysOff)
 
 **getDeliveryPoints**
 
