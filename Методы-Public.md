@@ -4,7 +4,7 @@
 
  - [calculateShipping](https://github.com/esteit/shiptor-russia-php-api-client/wiki/%D0%A1alculateShipping)
 
-**getCountries**
+ - [getCountries](https://github.com/esteit/shiptor-russia-php-api-client/wiki/GetCountries)
 
 **getDaysOff**
 
