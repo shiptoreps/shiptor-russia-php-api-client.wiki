@@ -2,7 +2,7 @@
 
 Список поддерживаемых методов следующий:
 
-**calculateShipping**
+ - [calculateShipping](https://github.com/esteit/shiptor-russia-php-api-client/wiki/%D0%A1alculateShipping)
 
 **getCountries**
 
