@@ -74,8 +74,9 @@
 
     $shiptor = new Shiptor();
 
-    $response = $shiptor->PublicEndpoint()->calculateShipping()->setLength(10)->setWidth(10)->setHeight(10)
-            ->setWeight(1)->setKladrId("77000000000")->setCod(1000)->setDeclaredCost(1000)->send();
+    $response = $shiptor->PublicEndpoint()->calculateShipping()->setLength(10)
+            ->setWidth(10)->setHeight(10)->setWeight(1)->setKladrId("77000000000")
+            ->setCod(1000)->send();
 
     if($response instanceof ErrorResponse):?>
         <p><?php echo $response->getMessage()?></p>
