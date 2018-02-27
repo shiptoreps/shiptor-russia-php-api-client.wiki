@@ -15,7 +15,9 @@ SDK состоит трех частей, первые две реализуют
 
 **composer require shiptor-russia/api-client**
 
-Если composer пишет что у него не получилось найти пакет при ваших настройках стабильности вы можете обойти ограничения указав напрямую **composer require "shiptor-russia/api-client @dev"**
+Если composer пишет что у него не получилось найти пакет при ваших настройках стабильности вы можете обойти ограничения указав напрямую 
+
+**composer require "shiptor-russia/api-client @dev"**
 
 ## Информация о SDK
 
